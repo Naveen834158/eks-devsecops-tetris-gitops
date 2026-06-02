@@ -1,0 +1,11 @@
+stages:
+  - validate
+
+helm-lint:
+  stage: validate
+  image:
+    name: alpine/helm:3.17.0
+    entrypoint: [""]
+  script:
+    - helm lint tetris-react
+    - helm template tetris-react tetris-react
